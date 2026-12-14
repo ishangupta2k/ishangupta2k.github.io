@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Inventory Ordering | Ishan Gupta</title>
+<meta name="description" content="A daily ordering system for a two-store retail business: about 5,000 products, 20 vendors, and 6 hours a day of manual work replaced.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="brand">Ishan Gupta</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ishangupta2k" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ishangupta2k@gmail.com">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap">
+    <a href="../index.html#projects" class="backlink">← All projects</a>
+
+    <div class="article-head">
+      <h1>Automated Inventory Ordering for Two Retail Stores</h1>
+      <div class="meta">Operations · Automation · 2026</div>
+      <p class="intro">Both stores I run used to build every vendor order by hand, which took staff about 6 hours a day. I designed and built a system that now prepares those orders every morning and gives staff one place to review and adjust them.</p>
+      <div class="links">
+        <a class="btn primary" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
+        <a class="btn" href="https://github.com/ishangupta2k/Demo-Inventory-Dashboard" target="_blank" rel="noopener">Demo source on GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="prose">
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td><strong>~6 hours a day</strong></td><td>of manual ordering replaced</td></tr>
+            <tr><td><strong>2 stores</strong></td><td>each with its own vendors, schedules and staff logins</td></tr>
+            <tr><td><strong>5,000+ products</strong></td><td>from about 20 vendors</td></tr>
+            <tr><td><strong>Every morning</strong></td><td>orders are ready before staff start reviewing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <a href="../images/demo-review.png" target="_blank" rel="noopener"><img src="../images/demo-review.png" alt="Review Order screen showing suggested cases, staff adjustments and remarks" loading="lazy"></a>
+        <figcaption>Review Order in the live demo. Staff see each suggestion with the sales and stock behind it, then type adjustments and remarks.</figcaption>
+      </figure>
+
+      <h2>The problem</h2>
+      <p>Each vendor delivers on its own schedule, some daily and some on a set weekday. Before every delivery, someone had to look at what sold, check what was on the shelf, and decide how many cases to order for each product. Across two stores and about 20 vendors, that came to roughly 6 hours of staff time a day.</p>
+      <p>Doing it by hand also led to mistakes. Popular items ran out, slow items piled up, and products sold both as singles and in multipacks were easy to get wrong. A store might sell a 12-pack and the single can separately while only being able to order the 12-pack from the vendor.</p>
+
+      <h2>What I built</h2>
+      <p>Every morning the point-of-sale system emails each store's inventory and sales reports. An automated workflow picks them up, checks that the dates and numbers line up, and updates each store's records. It then creates an Excel purchase order for every vendor due that day and saves them to a shared drive, checking every file after it uploads.</p>
+      <p>Staff work from a web app built for this. They log in to their own store, open a vendor, and see the suggested order with the reasoning behind each line. They can raise or lower a quantity, leave a remark, or note items that aren't in the system yet. Managers keep the product catalog up to date in the same app, and every catalog change is recorded with who made it, so any edit can be reviewed and undone.</p>
+
+      <figure>
+        <a href="../images/demo-history.png" target="_blank" rel="noopener"><img src="../images/demo-history.png" alt="Change history showing original and current values with an undo option" loading="lazy"></a>
+        <figcaption>Change history shows who changed each product and when, with an undo for every edit.</figcaption>
+      </figure>
+
+      <h2>How orders are worked out</h2>
+      <p>For each product, the system looks at how much sold over the vendor's sales window, works out how much the store should keep on hand, subtracts what's already there, and rounds up to whole cases. Each vendor has its own settings for how far back to look, how many days of stock to carry, and how much to trust the shelf count.</p>
+      <pre><code>target units    = units sold / days in window × days of stock to carry
+suggested cases = round up((target units − on-hand credit × stock) / case size)
+final cases     = suggested cases + staff adjustment</code></pre>
+      <p>Singles that are only ordered as a pack get converted into packs. For example, 24 single cans sold counts as 2 twelve-packs of demand. If the pack itself shows no stock, the singles on the shelf count toward it.</p>
+
+      <h2>Problems it catches</h2>
+      <p>Most of the work was in the edge cases, because store data is messy. The system flags products that sell but have no case size, so they can't be ordered by mistake. It also flags products marked inactive that are still selling, and products with no vendor assigned. Pack links that point to a barcode the store no longer carries show up in a Link Check list.</p>
+      <p>If a morning report is late or its dates don't match, the run stops and the app keeps showing the last good orders with a warning, instead of ordering from bad numbers. If two people edit the same order at once, the second save is stopped and asked to refresh, so nobody overwrites someone else's work.</p>
+
+      <figure>
+        <a href="../images/demo-links.png" target="_blank" rel="noopener"><img src="../images/demo-links.png" alt="Linked Scan Codes sheet with Link Check flagging an unknown barcode" loading="lazy"></a>
+        <figcaption>Link Check flags a pack linked to a barcode the store no longer carries.</figcaption>
+      </figure>
+
+      <h2>How I built it</h2>
+      <p>I'm not a career programmer. I built this with AI coding tools, mainly Claude Code. My part was deciding how ordering should work, turning the store's habits and exceptions into exact rules, and testing every change against real orders before staff used it. I also rolled it out to staff and still handle fixes and changes as the business needs them.</p>
+      <p>The real system runs on the business's own data, so it stays private. The <a href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">live demo</a> uses the same screens and the same order math on made-up data for two stores, and runs entirely in your browser.</p>
+
+      <h2>Results</h2>
+      <ul>
+        <li>About 6 hours a day of manual ordering replaced across both stores.</li>
+        <li>About 20 vendor orders prepared each day, ready for review before deliveries.</li>
+        <li>Everyone who orders at either store uses it daily.</li>
+        <li>Stockouts dropped noticeably. The business didn't measure them before and after, so I don't have an exact figure.</li>
+      </ul>
+
+      <h2>Tools used</h2>
+      <ul>
+        <li><strong>Automation:</strong> n8n, scheduled GitHub Actions, Microsoft OneDrive</li>
+        <li><strong>Spreadsheets:</strong> Excel workbooks generated for each vendor</li>
+        <li><strong>Web app and data:</strong> Next.js, Postgres, Vercel</li>
+        <li><strong>Hosting the automation:</strong> Docker on a store computer, reached securely through Cloudflare</li>
+        <li><strong>Building:</strong> Claude Code and other AI coding tools, Git and GitHub</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ishan Gupta</span>
+    <span><a href="mailto:ishangupta2k@gmail.com">ishangupta2k@gmail.com</a> · <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/ishangupta2k" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
