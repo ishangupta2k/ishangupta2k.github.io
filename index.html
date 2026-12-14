@@ -1,93 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ishan Gupta | Operations and Systems</title>
-<meta name="description" content="Ishan Gupta runs operations for a two-store retail business and builds the software it runs on with AI tools. Open to remote Operations Analyst, Business Systems Analyst and AI Automation roles.">
-<meta property="og:title" content="Ishan Gupta | Operations and Systems">
-<meta property="og:description" content="I run operations for a two-store retail business and build the software it runs on with AI tools.">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ishan Gupta | Business Operations &amp; Systems</title>
+  <meta name="description" content="Ishan Gupta manages two convenience stores and leads process improvements in purchasing, invoice processing and financial reconciliation.">
+  <meta property="og:title" content="Ishan Gupta | Business Operations &amp; Systems">
+  <meta property="og:description" content="Ishan Gupta manages two convenience stores and leads process improvements in purchasing, invoice processing and financial reconciliation.">
+  <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
+  <link rel="icon" href="ig.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="topbar">
-  <div class="wrap">
-    <a href="index.html" class="brand">Ishan Gupta</a>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/ishangupta2k" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:ishangupta2k@gmail.com">Email</a>
-    </nav>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="index.html" class="logo" aria-label="Ishan Gupta home">IG<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#projects">Selected work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="contact"><svg aria-hidden="true" viewBox="0 0 24 18" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="m2 2 10 8 10-8M2 16l7-8m13 8-7-8"/></svg>Contact</a>
+  </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>Ishan Gupta</h1>
-      <p class="lead">I run day-to-day operations for a two-store retail business and build the software it runs on, using AI tools to do it.</p>
-      <p class="sub">I manage a team of 8 to 12, work with about 20 vendors, keep the books, and handle licensing and compliance. When ordering inventory was taking staff about 6 hours a day, I taught myself to automate it, and both stores now order through the system I built.</p>
-      <p class="sub">Open to remote roles as an <strong>Operations Analyst</strong>, <strong>Business Systems Analyst</strong> or <strong>AI Automation Specialist</strong>.</p>
-      <p class="skills"><span>Excel</span><span>SQL</span><span>Power BI</span><span>Tableau</span><span>n8n</span><span>QuickBooks</span><span>Claude Code</span><span>ChatGPT</span><span>GitHub</span></p>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <h1 id="name">Ishan Gupta</h1>
+      <p class="role">Business Operations &amp; Systems</p>
+      <p class="intro">I manage operations across two convenience stores and design tools that help staff order inventory, process invoices and reconcile accounts.</p>
       <div class="actions">
-        <a class="btn primary" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
-        <a class="btn" href="mailto:ishangupta2k@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="button" href="#projects">View my work <span aria-hidden="true">↓</span></a>
+        <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
+    </div>
+    <img src="images/storefront.webp" width="1536" height="1024" fetchpriority="high" alt="">
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Selected work</h2>
+    <article class="feature">
+      <a class="preview" href="projects/inventory-ordering.html" aria-label="Read the purchase order case study">
+        <img src="images/demo-review.png" width="2880" height="1720" alt="Order review screen with sales, stock and suggested quantities for each product">
+      </a>
+      <div>
+        <p class="label">Case study</p>
+        <h3>Purchase order automation</h3>
+        <p>I led the rollout of a purchasing workflow for 5,000+ products across two stores. Staff now review suggested quantities for each vendor instead of calculating every order by hand.</p>
+        <div class="actions">
+          <a href="projects/inventory-ordering.html">Read case study →</a>
+          <a href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+        </div>
+      </div>
+    </article>
+    <details>
+      <summary><span>Invoice processing</span><span>Matching deliveries to the right products and costs.</span></summary>
+      <div class="expanded">
+        <p>Vendor invoices and store catalogs can use different codes for the same product. A mismatch can put the cost against the wrong item.</p>
+        <p>I used AI to automate the match between invoice lines and the store catalog. The workflow checks quantities and discounts, updates costs and confirms that retail prices and case sizes stayed the same. Staff verify the purchase separately.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span>Vendor order preparation</span><span>Transferring reviewed quantities into three supplier portals.</span></summary>
+      <div class="expanded">
+        <p>Once staff reviewed an Excel purchase order, they still had to enter each quantity on the supplier’s website.</p>
+        <p>I used AI to automate that step for three suppliers. Each tool reads case quantities from the workbook and prepares a cart or draft order. An employee reviews the draft and submits the order.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="experience" class="section">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <article>
+        <div class="entry"><h3>Business Systems &amp; Operations Analyst</h3><span>Aug 2025 – Present</span></div>
+        <p class="org">Convenience retail · Two locations</p>
+        <p>I supervise and schedule up to 12 employees, coordinate with about 20 vendors and oversee daily store operations. I introduced standard procedures for collecting daily reports and created Excel worksheets for account reconciliation.</p>
+        <p>I work with staff to identify recurring problems, define requirements and test new workflows. AI tools generate the code. I lead rollout and hands-on training.</p>
+      </article>
+      <article>
+        <div class="entry"><h3>Program Analyst, Policy Research &amp; Advocacy</h3><span>May – Nov 2024</span></div>
+        <p class="org">Community nonprofit</p>
+        <p>I worked with program leaders to define measures of success, analyzed service data and presented recommendations. I also identified potential partners for national outreach.</p>
+      </article>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="section-head" id="projects">
-      <h2>Projects</h2>
-    </div>
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="eyebrow">Operations · Automation · 2026</div>
-        <h3><a href="projects/inventory-ordering.html">Automated Inventory Ordering for Two Retail Stores</a></h3>
-        <p class="summary">Staff used to spend about 6 hours a day working out what to reorder from about 20 vendors. Now a system I built does the math every morning from each store's sales and inventory, and staff review and adjust the orders on a shared screen before they go out.</p>
-        <a href="projects/inventory-ordering.html"><img class="card-shot" src="images/demo-review.png" alt="Order review screen from the live demo" loading="lazy"></a>
-        <div class="tags"><span class="tag">Process Automation</span><span class="tag">n8n</span><span class="tag">Excel</span><span class="tag">Postgres</span><span class="tag">Next.js</span><span class="tag">AI-assisted development</span></div>
-        <div class="links">
-          <a href="projects/inventory-ordering.html">Read how it works →</a>
-          <a href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/ishangupta2k/Demo-Inventory-Dashboard" target="_blank" rel="noopener">Demo source ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="eyebrow">Data Analysis · 2026</div>
-        <h3><a href="projects/retail-sales-analytics.html">Retail Sales Analytics</a></h3>
-        <p class="summary">Five weeks of store sales and inventory loaded into a SQL database, then analyzed in Tableau and Power BI to find top departments, items at risk of selling out, and gaps in the product catalog.</p>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">Power BI</span></div>
-        <div class="links">
-          <a href="projects/retail-sales-analytics.html">View project →</a>
-          <a href="https://public.tableau.com/views/RetailSalesAnalytics_17825124731470/RetailSalesPerformanceDepartmentRevenueDailyTrend" target="_blank" rel="noopener">Live dashboard ↗</a>
-          <a href="https://github.com/ishangupta2k/Retail-Sales-Analytics" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
+  <section class="section education">
+    <h2>Education</h2>
+    <div class="entry"><h3>Master of Social Work</h3><span>May 2025</span></div>
+    <p>The Ohio State University</p>
+    <div class="entry"><h3>Bachelor of Arts in Psychology, cum laude</h3><span>May 2023</span></div>
+    <p>The Ohio State University</p>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Ishan Gupta</span>
-    <span>
-      <a href="mailto:ishangupta2k@gmail.com">ishangupta2k@gmail.com</a>
-      &nbsp;·&nbsp;
-      <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/ishangupta2k" target="_blank" rel="noopener">GitHub</a>
-    </span>
-  </div>
+<footer id="contact">
+  <h2>Contact</h2>
+  <a href="mailto:ishangupta2k@gmail.com">ishangupta2k@gmail.com</a>
+  <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn ↗</a>
 </footer>
-
 </body>
 </html>
