@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purchase order automation | Ishan Gupta</title>
-  <meta name="description" content="How Ishan Gupta translated purchasing requirements into an automated ordering system for more than 5,000 products across two retail locations.">
+  <meta name="description" content="How Ishan Gupta automated purchase order preparation while preserving staff oversight of inventory decisions.">
   <meta property="og:title" content="Purchase order automation | Ishan Gupta">
-  <meta property="og:description" content="How Ishan Gupta translated purchasing requirements into an automated ordering system for more than 5,000 products across two retail locations.">
+  <meta property="og:description" content="How Ishan Gupta automated purchase order preparation while preserving staff oversight of inventory decisions.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,18 +28,12 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>Purchase order automation</h1>
-      <p>I led the rollout of an automated purchasing system across two stores. It prepares vendor orders each morning so employees can focus on unusual demand, inventory discrepancies and final approval.</p>
+      <p>I led the implementation of a purchasing system that automates order preparation and gives employees the information they need to review and approve purchases.</p>
       <div class="actions">
         <a class="button" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
         <span>Uses sample data</span>
       </div>
     </div>
-    <ul class="facts" aria-label="Scope of the ordering workflow">
-      <li><strong>2</strong> stores</li>
-      <li><strong>5,000+</strong> products</li>
-      <li><strong>~20</strong> vendors</li>
-      <li><strong>6+</strong> users</li>
-    </ul>
     <figure>
       <a href="../images/demo-review.png" target="_blank" rel="noopener">
         <img src="../images/demo-review.png" alt="Enlarge the sample vendor order showing sales, inventory, suggested quantities and staff adjustments" width="2880" height="1720">
@@ -49,29 +43,29 @@
     <section>
       <h2>Business need</h2>
       <div>
-        <p>Employees calculated purchase quantities by hand for each supplier. Different delivery schedules and packaging requirements made it easy to order too much of one product or run out of another.</p>
-        <p>The goal was to give both stores a consistent way to plan purchases while preserving each team’s ability to respond to local demand.</p>
+        <p>Employees calculated reorder quantities manually. Supplier delivery schedules and packaging requirements varied, making it difficult to balance product availability against excess inventory.</p>
+        <p>The business needed a consistent way to estimate demand while allowing employees to adjust purchases for conditions that sales reports could miss.</p>
       </div>
     </section>
     <section>
       <h2>Process design</h2>
       <div>
-        <p>I gathered requirements from store employees and translated purchasing decisions into rules for each supplier. The system estimates demand from recent sales, accounts for available inventory and recommends how many cases to order.</p>
-        <p>One recurring problem involved products sold individually but purchased in bulk. The system combines sales of individual items and multipacks, then converts demand into the quantities suppliers sell. Missing package sizes trigger a staff review.</p>
+        <p>I worked with employees to identify which purchasing decisions followed repeatable rules and which required judgment. I translated those requirements into ordering rules based on recent sales, available inventory and supplier schedules.</p>
+        <p>For products sold individually and ordered in bulk, the system converts sales into supplier case quantities. It flags incomplete product records for review before an order goes out.</p>
       </div>
     </section>
     <section>
       <h2>Implementation</h2>
       <div>
-        <p>I introduced automated Excel purchase orders, tested recommendations against actual orders and trained employees at both locations. I defined the business rules and used AI tools to generate the software code.</p>
-        <p>In December 2026, I moved order review to a web application. Employees can review each recommendation, adjust quantities and document their decisions. Managers can trace and reverse changes to product records.</p>
+        <p>I introduced automated purchase orders in Excel, tested recommendations against actual orders and trained staff to review exceptions. I defined the business rules and used AI tools to generate the code.</p>
+        <p>I later moved order review to a web application where employees can adjust quantities and document purchasing decisions. Managers can trace and reverse changes to product records.</p>
       </div>
     </section>
     <section>
       <h2>Results</h2>
       <div>
-        <p>At least six employees across both stores use the ordering process. They now review prepared orders instead of calculating quantities for every product.</p>
-        <p>Employees report fewer ordering errors and fewer products running out of stock. The stores did not track either measure before rollout, so the size of the improvement is unknown.</p>
+        <p>Employees now start with prepared orders and focus their review on discrepancies, unusual demand and final approval. The system handles routine calculations while staff retain purchasing authority.</p>
+        <p>Staff also reported fewer ordering errors and stockouts. These observations reflect employee feedback and were not independently measured.</p>
       </div>
     </section>
   </article>
