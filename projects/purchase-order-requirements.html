@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchase order requirements and testing | Ishan Gupta</title>
+  <meta name="description" content="Explore the purchase order workflow, business rules and proposed acceptance tests using sample sales and inventory data.">
+  <meta property="og:title" content="Purchase order requirements and testing | Ishan Gupta">
+  <meta property="og:description" content="Explore the purchase order workflow, business rules and proposed acceptance tests using sample sales and inventory data.">
+  <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
+  <link rel="icon" href="../ig.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .study section h2 + p { margin-top: 1em; }
+    .study section h3 { margin-bottom: .35em; }
+    .study section p + h3 { margin-top: 1.35em; }
+    .reference { font-size: .9em; color: var(--rule); }
+    .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+    .flows h3 { font-size: 1.06em; }
+    .flows ol { margin: 1em 0 0; padding: 0; list-style: none; }
+    .flows li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 6.4em; padding: .65em .9em; text-align: center; font-size: .93em; line-height: 1.4; background: #eeeff2; border-radius: 4px; }
+    .flows div + div li { background: #e6ebfd; }
+    .flows li + li { margin-top: 1.85em; }
+    .flows li + li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + .36em); height: 1.13em; border-left: 1.5px solid var(--blue); }
+    .flows li + li::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + .36em); width: .36em; height: .36em; transform: translateX(-40%) rotate(45deg); border: solid var(--blue); border-width: 0 1.5px 1.5px 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .85em 0; vertical-align: top; }
+    th { padding-top: 0; }
+    td { border-top: 1px solid var(--hairline); }
+    td + td, th + th { padding-left: 1.25em; white-space: nowrap; }
+    tr:last-child td { padding-bottom: 0; }
+    @media (max-width: 560px) {
+      .flows { grid-template-columns: 1fr; gap: 1.8em; }
+      .flows li { min-height: 0; padding: .85em 1em; }
+      .flows ol { margin-top: .7em; }
+      .study h1 { font-size: 10.6vw; }
+      td + td, th + th { padding-left: .7em; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html" class="logo" aria-label="Ishan Gupta home">IG<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Selected work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="#contact" class="contact"><svg aria-hidden="true" viewBox="0 0 24 18" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="m2 2 10 8 10-8M2 16l7-8m13 8-7-8"/></svg>Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="study">
+    <div class="study-head">
+      <a href="inventory-ordering.html#process-design">← Purchase order automation</a>
+      <h1>Requirements and testing</h1>
+      <p>I prepared these examples after implementation to show how I would test the purchasing rules with staff. These proposed tests use sample data from the web demo. Staff have not run them.</p>
+    </div>
+    <section>
+      <div>
+        <h2>Process maps</h2>
+        <p>I automated the calculations in Excel and compared the recommendations with actual orders. I later moved order review to the web, where staff could record adjustments and explain their decisions.</p>
+      </div>
+      <div>
+        <div class="flows">
+          <div>
+            <h3>Manual preparation</h3>
+            <ol aria-label="Manual preparation">
+              <li>Check sales, stock and delivery schedules.</li>
+              <li>Estimate demand and convert units into cases by hand.</li>
+              <li>Adjust for local conditions.</li>
+              <li>Review each line and total the cases for the supplier.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Automated preparation</h3>
+            <ol aria-label="Automated preparation">
+              <li>The system applies the supplier’s ordering rules.</li>
+              <li>It suggests whole cases and flags missing information.</li>
+              <li>Staff review exceptions and record adjustments.</li>
+              <li>The system updates the total for staff to review.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div>
+        <h2>Requirements</h2>
+        <p>Staff decide what to purchase. Each requirement below links to a proposed user acceptance test.</p>
+      </div>
+      <div>
+        <table aria-label="Requirements traceability">
+          <thead><tr><th scope="col">Business requirement</th><th scope="col">Test</th></tr></thead>
+          <tbody>
+            <tr><td>Keep the original suggestion visible when an employee changes an order.</td><td><a href="#promotion">Promotion</a></td></tr>
+            <tr><td>Count sales of individual units once when ordering by the pack.</td><td><a href="#packs">Pack sales</a></td></tr>
+            <tr><td>Flag missing case sizes before staff review the final order.</td><td><a href="#case-size">Case size</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="promotion">
+      <div>
+        <h2>Weekend promotion</h2>
+        <p class="reference">Requirement 4 · Test 06b</p>
+      </div>
+      <div>
+        <h3>User story</h3>
+        <p>As a buyer, I want to order extra stock for a promotion because recent sales may underestimate weekend demand.</p>
+        <h3>Acceptance criterion</h3>
+        <p>When a buyer adds a case, the final quantity and supplier total must each increase by one. The original suggestion and the buyer’s reason must remain visible.</p>
+        <h3>Proposed test</h3>
+        <p>In the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order ↗</a>, the two-liter Coca-Cola bottle already has an extra case. Set Adjustments to 0, check the total and then enter 1 again.</p>
+        <p><strong>Expected result.</strong> The suggestion stays at 4 cases. The final quantity rises from 4 to 5, the supplier total rises from 30 to 31 and the remark “Weekend promo” stays visible.</p>
+      </div>
+    </section>
+    <section id="packs">
+      <div>
+        <h2>Pack sales</h2>
+        <p class="reference">Requirement 2 · Test 03</p>
+      </div>
+      <div>
+        <h3>User story</h3>
+        <p>As a buyer, I want sales of individual cans included in the pack order so I can replenish the shelf without ordering the same product twice.</p>
+        <h3>Acceptance criterion</h3>
+        <p>The system must convert individual sales into pack equivalents and add them to direct pack sales. Only the pack should appear on the order.</p>
+        <h3>Proposed test</h3>
+        <p>Open Calculation Detail in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>. Find Mountain Dew 18pk and compare the pack and single sales. Search Review Order for the individual can using scan code 012000000850.</p>
+        <p><strong>Expected result.</strong> The 46 individual cans account for 2.56 packs. Adding 2 packs sold directly brings the displayed total to 4.56 packs. The order suggests 2 cases and has no separate line for the can.</p>
+      </div>
+    </section>
+    <section id="case-size">
+      <div>
+        <h2>Missing case size</h2>
+        <p class="reference">Requirement 3 · Test 04</p>
+      </div>
+      <div>
+        <h3>User story</h3>
+        <p>As a purchasing clerk, I want to know why an item with recent sales has no suggested order so I can correct its record.</p>
+        <h3>Acceptance criterion</h3>
+        <p>If the case size is missing, the system must flag the item and suggest zero cases until staff enter the size and recalculate.</p>
+        <h3>Proposed test</h3>
+        <p>Find Gatorade Cool Blue 28oz under Blocked Items in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>. Compare the warning with the sales and case size in Review Order.</p>
+        <p><strong>Expected result.</strong> The item shows 26 units sold, a blank case size, the warning “Missing case quantity” and zero suggested cases.</p>
+        <p><strong>Open decision.</strong> The demo still allows a manual adjustment. I would hold the item out of the order until a manager verifies the case size.</p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <a href="mailto:ishangupta2k@gmail.com">ishangupta2k@gmail.com</a>
+  <a href="https://www.linkedin.com/in/ishangupta2k" target="_blank" rel="noopener">LinkedIn ↗</a>
+</footer>
+</body>
+</html>
