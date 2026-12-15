@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purchase order automation | Ishan Gupta</title>
-  <meta name="description" content="How Ishan Gupta led the rollout of a purchasing workflow for two convenience stores, from automated Excel orders to web-based review.">
+  <meta name="description" content="How Ishan Gupta translated purchasing requirements into an automated ordering system for more than 5,000 products across two retail locations.">
   <meta property="og:title" content="Purchase order automation | Ishan Gupta">
-  <meta property="og:description" content="How Ishan Gupta led the rollout of a purchasing workflow for two convenience stores, from automated Excel orders to web-based review.">
+  <meta property="og:description" content="How Ishan Gupta translated purchasing requirements into an automated ordering system for more than 5,000 products across two retail locations.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>Purchase order automation</h1>
-      <p>I designed a purchasing workflow that uses sales, stock levels and vendor schedules to prepare orders for two stores. Staff review the recommendations and decide what to buy.</p>
+      <p>I led the rollout of an automated purchasing system across two stores. It prepares vendor orders each morning so employees can focus on unusual demand, inventory discrepancies and final approval.</p>
       <div class="actions">
         <a class="button" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
         <span>Uses sample data</span>
@@ -44,36 +44,34 @@
       <a href="../images/demo-review.png" target="_blank" rel="noopener">
         <img src="../images/demo-review.png" alt="Enlarge the sample vendor order showing sales, inventory, suggested quantities and staff adjustments" width="2880" height="1720">
       </a>
-      <figcaption>In the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=7%20UP" target="_blank" rel="noopener">sample order ↗</a>, change a quantity under Adjustments and check Final Order. Refresh the demo to reset your changes.</figcaption>
+      <figcaption>Open the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=7%20UP" target="_blank" rel="noopener">sample order ↗</a> and edit a quantity under Adjustments to see how it changes the final order.</figcaption>
     </figure>
     <section>
-      <h2>The challenge</h2>
+      <h2>Business need</h2>
       <div>
-        <p>Before each delivery, staff checked recent sales and shelf counts to decide how many cases to order. Each vendor had a different schedule. Some products sold individually but could only be purchased by the case.</p>
-        <p>I worked with staff to identify which decisions followed a consistent rule and which needed a person to check the shelf or correct the catalog.</p>
+        <p>Employees calculated purchase quantities by hand for each supplier. Different delivery schedules and packaging requirements made it easy to order too much of one product or run out of another.</p>
+        <p>The goal was to give both stores a consistent way to plan purchases while preserving each team’s ability to respond to local demand.</p>
       </div>
     </section>
     <section>
-      <h2>Ordering rules</h2>
+      <h2>Process design</h2>
       <div>
-        <p>I defined how much sales history to use and how many days of stock to carry for each vendor. The workflow accounts for stock on hand and rounds the remaining need up to whole cases.</p>
-        <p>For example, when a store sells 24 individual cans, the system counts those sales as demand for two 12-packs. If the case size is missing, the item is flagged for review.</p>
-        <p>Staff can see the calculation behind each suggestion, adjust the order and record a reason.</p>
+        <p>I gathered requirements from store employees and translated purchasing decisions into rules for each supplier. The system estimates demand from recent sales, accounts for available inventory and recommends how many cases to order.</p>
+        <p>One recurring problem involved products sold individually but purchased in bulk. The system combines sales of individual items and multipacks, then converts demand into the quantities suppliers sell. Missing package sizes trigger a staff review.</p>
       </div>
     </section>
     <section>
-      <h2>Rollout</h2>
+      <h2>Implementation</h2>
       <div>
-        <p>I first introduced automated Excel purchase orders. Each morning, an n8n workflow checks the sales and inventory reports and prepares workbooks for the vendors due that day.</p>
-        <p>In December 2026, I introduced a web interface for order review. Staff can now review quantities by store and vendor, and managers can trace and undo catalog changes.</p>
-        <p>AI tools generated the code. I defined the requirements, checked the recommendations against real orders and trained employees to use the workflow.</p>
+        <p>I introduced automated Excel purchase orders, tested recommendations against actual orders and trained employees at both locations. I defined the business rules and used AI tools to generate the software code.</p>
+        <p>In December 2026, I moved order review to a web application. Employees can review each recommendation, adjust quantities and document their decisions. Managers can trace and reverse changes to product records.</p>
       </div>
     </section>
     <section>
       <h2>Results</h2>
       <div>
-        <p>At least six employees use the ordering process across the two stores. They start with a prepared order and focus on exceptions, such as an inaccurate shelf count or an item missing from the catalog.</p>
-        <p>Staff have reported fewer ordering mistakes and stockouts. The stores did not track those rates before rollout, so the feedback is qualitative.</p>
+        <p>At least six employees across both stores use the ordering process. They now review prepared orders instead of calculating quantities for every product.</p>
+        <p>Employees report fewer ordering errors and fewer products running out of stock. The stores did not track either measure before rollout, so the size of the improvement is unknown.</p>
       </div>
     </section>
   </article>
