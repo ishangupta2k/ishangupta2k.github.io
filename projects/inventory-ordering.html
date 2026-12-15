@@ -28,7 +28,7 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>Purchase order automation</h1>
-      <p>I designed a purchasing system that uses sales and inventory data to prepare orders automatically. Employees review draft orders and investigate discrepancies before making a purchase.</p>
+      <p>I automated purchase order preparation in Excel, saving an estimated 6 hours of staff time per day. I later developed a web-based review process that allows employees to investigate discrepancies and adjust orders before purchasing.</p>
       <div class="actions">
         <a class="button" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
         <span>Uses sample data</span>
@@ -38,7 +38,7 @@
       <a href="../images/demo-review.png" target="_blank" rel="noopener">
         <img src="../images/demo-review.png" alt="Enlarge the sample vendor order showing sales, inventory, suggested quantities and staff adjustments" width="2880" height="1720">
       </a>
-      <figcaption>Open the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=7%20UP" target="_blank" rel="noopener">sample order ↗</a> and edit a quantity under Adjustments to see how it changes the final order.</figcaption>
+      <figcaption>In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order ↗</a>, an employee adds a case for a weekend promotion. The original recommendation remains visible alongside the adjustment and final quantity.</figcaption>
     </figure>
     <section>
       <h2>Business need</h2>
@@ -50,8 +50,9 @@
     <section>
       <h2>Process design</h2>
       <div>
-        <p>I worked with employees to identify which purchasing decisions followed repeatable rules and which required judgment. I translated those requirements into ordering rules based on recent sales, available inventory and supplier schedules.</p>
-        <p>For products sold individually and ordered in bulk, the system converts sales into supplier case quantities. It flags incomplete product records for review before an order goes out.</p>
+        <p>I worked with employees to identify which purchasing decisions could be automated and which required judgment. I translated their requirements into ordering rules based on recent sales, available inventory and supplier schedules.</p>
+        <p>Products sold individually had to be converted into supplier case quantities without counting the same demand twice. Employees also needed to adjust recommendations for local conditions while preserving the original calculation for review.</p>
+        <p><a href="purchase-order-requirements.pdf" target="_blank" rel="noopener">View requirements and testing examples (PDF) ↗</a></p>
       </div>
     </section>
     <section>
@@ -64,7 +65,7 @@
     <section>
       <h2>Results</h2>
       <div>
-        <p>Automating purchase order preparation saved an estimated 6 hours of staff time per day. Employees could focus on reviewing orders instead of calculating reorder quantities by hand.</p>
+        <p>Employees shifted from calculating reorder quantities by hand to reviewing recommendations and resolving exceptions.</p>
         <p>Employees reported fewer order errors and stockouts after rollout. The business had no baseline measurements to quantify the change.</p>
       </div>
     </section>
