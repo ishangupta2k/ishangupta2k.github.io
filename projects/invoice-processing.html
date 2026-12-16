@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-assisted invoice processing | Ishan Gupta</title>
-  <meta name="description" content="How Ishan Gupta automated invoice entry with AI, supplier-specific pricing rules and product matching while keeping employees in charge of verification.">
+  <meta name="description" content="Ishan Gupta designed and implemented an AI-assisted invoice processing system that reduces manual data entry across suppliers.">
   <meta property="og:title" content="AI-assisted invoice processing | Ishan Gupta">
-  <meta property="og:description" content="How Ishan Gupta automated invoice entry with AI, supplier-specific pricing rules and product matching while keeping employees in charge of verification.">
+  <meta property="og:description" content="Ishan Gupta designed and implemented an AI-assisted invoice processing system that reduces manual data entry across suppliers.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/invoice-review.png">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,15 +65,6 @@
     }
     .workflow span { display: block; }
     .workflow small { display: block; margin-top: .45em; font-size: .89em; color: var(--rule); text-wrap: balance; }
-    table { width: 100%; margin-block: 1.4em .65em; border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums; }
-    caption { margin-bottom: .6em; text-align: left; font-weight: 700; }
-    th, td { padding: .75em .6em; text-align: right; line-height: 1.35; }
-    th:first-child { text-align: left; width: 42%; }
-    thead { background: #e6ebfd; }
-    tbody tr { border-bottom: 1px solid var(--hairline); }
-    tbody th { font-weight: 450; }
-    td:last-child { font-weight: 700; }
-    .note { font-size: .9em; color: var(--rule); }
     @media (max-width: 740px) {
       .study h1 { font-size: min(11.5vw, 66px); }
       .workflow figcaption { padding: .9em 5%; font-size: 1.1em; }
@@ -83,11 +74,6 @@
       .workflow li + li::before { top: -.85em; left: 1.5em; font-size: 1em; transform: translate(-50%, -50%) rotate(90deg); }
       .workflow span { display: inline; }
       .workflow small { margin-top: .1em; text-wrap: initial; }
-    }
-    @media (max-width: 540px) {
-      table { font-size: clamp(13px, 3.6vw, 15px); }
-      th, td { padding-inline: .3em; }
-      th:first-child { width: 36%; }
     }
   </style>
 </head>
@@ -107,14 +93,14 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>AI-assisted invoice processing</h1>
-      <p>I designed and implemented an invoice processing system tailored to each supplier’s billing practices. It uses AI to read invoices, checks prices and product codes, and enters matched items directly into the store’s purchasing software.</p>
+      <p>I designed and implemented an AI-assisted system that automates invoice entry across suppliers. The system records purchases directly in the retailer’s existing software, eliminating manual entry for matched products.</p>
     </div>
     <figure class="workflow">
-      <figcaption>From invoice to verified purchase</figcaption>
+      <figcaption>From supplier invoice to purchase review</figcaption>
       <ol>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v7h7M11 10h3M11 16h10M11 21h10M11 25h5"/></svg>
-          <div><strong>Supplier <span>invoices</span></strong><small>Staff upload a PDF.</small></div>
+          <div><strong>Supplier <span>invoices</span></strong><small>Each supplier uses a different format.</small></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 11V5h6m12 0h6v6M4 21v6h6m12 0h6v-6M10 11h12M2 16h28M10 21h8"/></svg>
@@ -122,65 +108,39 @@
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 8l3 3 5-6M5 17l3 3 5-6M5 26l3 3 5-6M17 8h10M17 17h10M17 26h10"/></svg>
-          <div><strong>Invoice <span>validation</span></strong><small>Supplier rules check discounts and totals.</small></div>
+          <div><strong>Invoice <span>validation</span></strong><small>Pricing rules check discounts and totals.</small></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 5v19M8 5v15M12 5v19M15 5v15M20 5v19M24 5v15M28 5v19M7 27h5m5 0h8"/></svg>
-          <div><strong>Product <span>matching</span></strong><small>Item codes link to the store catalog.</small></div>
+          <div><strong>Product <span>matching</span></strong><small>Supplier codes link to store products.</small></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M3 11h26M7 8h1m3 0h1M9 19h13m-4-4 4 4-4 4"/></svg>
-          <div><strong>Automated <span>entry</span></strong><small>The system saves matched items.</small></div>
+          <div><strong>Automated <span>entry</span></strong><small>The system records quantities and costs.</small></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="13" cy="10" r="5"/><path d="M3 27v-2a9 8 0 0 1 14-6M18 24l4 4 8-10"/></svg>
-          <div><strong>Employee <span>verification</span></strong><small>Staff resolve exceptions and verify the purchase.</small></div>
+          <div><strong>Purchase <span>review</span></strong><small>Staff check entries against the invoice.</small></div>
         </li>
       </ol>
     </figure>
     <section>
       <h2>Business challenge</h2>
       <div>
-        <p>Employees entered invoices by hand. Each supplier used different product codes and conventions for discounts and delivery charges. An invoice could balance even if an employee selected a single bottle instead of a multipack.</p>
+        <p>Each supplier had its own invoice format and billing practices. Store employees had to interpret those differences and manually transfer the information into the inventory system.</p>
       </div>
     </section>
     <section>
-      <h2>Solution design</h2>
+      <h2>My role</h2>
       <div>
-        <p>I analyzed each supplier’s invoices and defined how the system should read prices, discounts and delivery charges. When a supplier lists only the net price, the system uses it directly. When a supplier lists separate credits for the same item, the system preserves the original case price and combines the credits into one case discount.</p>
-        <table>
-          <caption>Sample entries for one case</caption>
-          <thead>
-            <tr><th scope="col">Supplier invoice</th><th scope="col">Case cost entered</th><th scope="col">Discount entered</th><th scope="col">Net cost</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">$18 net price, discount included</th><td>$18.00</td><td>$0.00</td><td>$18.00</td></tr>
-            <tr><th scope="row">$24 price with a $6 discount</th><td>$24.00</td><td>$6.00</td><td>$18.00</td></tr>
-            <tr><th scope="row">$24 price with $4 and $2 promotional credits</th><td>$24.00</td><td>$6.00</td><td>$18.00</td></tr>
-            <tr><th scope="row">$24 price with a full promotional credit</th><td>$24.00</td><td>$24.00</td><td>$0.00</td></tr>
-          </tbody>
-        </table>
-        <p class="note">These examples use fictional amounts. Even at zero cost, the delivered case still counts toward inventory.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Product matching and validation</h2>
-      <div>
-        <p>I linked supplier item numbers to retail barcodes. For one supplier, the system also checks the product description and case size against the store catalog before accepting a match.</p>
-        <p>Another supplier sends several delivery invoices in a single PDF. The system checks quantities and subtotals for each delivery and keeps the original invoice numbers to catch duplicates if someone later uploads an invoice separately.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Implementation and testing</h2>
-      <div>
-        <p>Browser automation enters matched items into the existing purchasing software. After saving, the system compares the recorded quantities and costs with the invoice and checks that the totals agree.</p>
-        <p>I tested how the system handled incomplete invoices, conflicting prices and duplicate submissions. I also verified that it could resume after an interruption without entering saved items twice.</p>
+        <p>I analyzed how staff processed invoices and designed a standard workflow that accommodates each supplier’s billing practices. I defined which parts of the process could be automated and where staff judgment was essential.</p>
+        <p>I combined AI document extraction with browser automation and tested the accuracy of the resulting purchase records.</p>
       </div>
     </section>
     <section>
       <h2>Business impact</h2>
       <div>
-        <p>Staff no longer retype quantities and prices for matched products. A report identifies invoices that need attention and lists items that still require manual entry. Employees resolve discrepancies and verify each purchase in the software they already use.</p>
+        <p>Automated reporting highlights purchases that need attention. Staff can focus on resolving discrepancies and verifying purchase accuracy, with routine data entry already complete.</p>
       </div>
     </section>
   </article>

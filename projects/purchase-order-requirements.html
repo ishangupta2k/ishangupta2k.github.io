@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purchase order requirements and testing | Ishan Gupta</title>
-  <meta name="description" content="Explore the purchase order workflow, business rules and proposed acceptance tests using sample sales and inventory data.">
+  <meta name="description" content="Ishan Gupta’s purchasing requirements and proposed acceptance tests cover promotional orders, pack sizes and missing inventory data.">
   <meta property="og:title" content="Purchase order requirements and testing | Ishan Gupta">
-  <meta property="og:description" content="Explore the purchase order workflow, business rules and proposed acceptance tests using sample sales and inventory data.">
+  <meta property="og:description" content="Ishan Gupta’s purchasing requirements and proposed acceptance tests cover promotional orders, pack sizes and missing inventory data.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,34 +55,34 @@
     <div class="study-head">
       <a href="inventory-ordering.html#process-design">← Purchase order automation</a>
       <h1>Requirements and testing</h1>
-      <p>I prepared these examples after implementation to show how I would test the purchasing rules with staff. These proposed tests use sample data from the web demo. Staff have not run them.</p>
+      <p>I translated purchasing rules into acceptance criteria for three common situations that can change an order. The examples cover promotions, products sold in different units and incomplete inventory records.</p>
       <div class="actions">
-        <a href="purchase-order-requirements.pdf" target="_blank" rel="noopener">View full document (PDF, 4 pages) ↗</a>
+        <a href="purchase-order-requirements.pdf" target="_blank" rel="noopener">View requirements and test plan (PDF, 4 pages) ↗</a>
       </div>
     </div>
     <section>
       <div>
-        <h2>Process maps</h2>
-        <p>I automated the calculations in Excel and compared the recommendations with actual orders. I later moved order review to the web, where staff could record adjustments and explain their decisions.</p>
+        <h2>Order preparation</h2>
+        <p>I automated the calculations store employees repeated for every product. Staff still decide when a promotion or another change in local demand calls for a different quantity.</p>
       </div>
       <div>
         <div class="flows">
           <div>
             <h3>Manual preparation</h3>
             <ol aria-label="Manual preparation">
-              <li>Check sales, stock and delivery schedules.</li>
-              <li>Estimate demand and convert units into cases by hand.</li>
-              <li>Adjust for local conditions.</li>
-              <li>Review each line and total the cases for the supplier.</li>
+              <li>Staff compare sales, stock and delivery dates.</li>
+              <li>Staff estimate demand and convert units to cases.</li>
+              <li>Staff adjust quantities for local demand.</li>
+              <li>Staff total the cases for each supplier.</li>
             </ol>
           </div>
           <div>
             <h3>Automated preparation</h3>
             <ol aria-label="Automated preparation">
-              <li>The system applies the supplier’s ordering rules.</li>
-              <li>It suggests whole cases and flags missing information.</li>
-              <li>Staff review exceptions and record adjustments.</li>
-              <li>The system updates the total for staff to review.</li>
+              <li>The system applies supplier rules to sales and inventory data.</li>
+              <li>The system recommends whole cases and flags missing data.</li>
+              <li>Staff review flagged items and explain adjustments.</li>
+              <li>The system recalculates each supplier’s total.</li>
             </ol>
           </div>
         </div>
@@ -91,15 +91,15 @@
     <section>
       <div>
         <h2>Requirements</h2>
-        <p>Staff decide what to purchase. Each requirement below links to a proposed user acceptance test.</p>
+        <p>I prepared these proposed acceptance tests after implementation using sample orders from the demo. Staff have not run them.</p>
       </div>
       <div>
         <table aria-label="Requirements traceability">
           <thead><tr><th scope="col">Business requirement</th><th scope="col">Test</th></tr></thead>
           <tbody>
-            <tr><td>Keep the original suggestion visible when an employee changes an order.</td><td><a href="#promotion">Promotion</a></td></tr>
-            <tr><td>Count sales of individual units once when ordering by the pack.</td><td><a href="#packs">Pack sales</a></td></tr>
-            <tr><td>Flag missing case sizes before staff review the final order.</td><td><a href="#case-size">Case size</a></td></tr>
+            <tr><td>Preserve the original recommendation and the reason for a change.</td><td><a href="#promotion">Promotion</a></td></tr>
+            <tr><td>Count each sale once when combining single units and packs.</td><td><a href="#packs">Pack sales</a></td></tr>
+            <tr><td>Flag products with unknown case sizes and recommend zero cases.</td><td><a href="#case-size">Case size</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -110,13 +110,10 @@
         <p class="reference">Requirement 4 · Test 06b</p>
       </div>
       <div>
-        <h3>User story</h3>
-        <p>As a buyer, I want to order extra stock for a promotion because recent sales may underestimate weekend demand.</p>
-        <h3>Acceptance criterion</h3>
-        <p>When a buyer adds a case, the final quantity and supplier total must each increase by one. The original suggestion and the buyer’s reason must remain visible.</p>
-        <h3>Proposed test</h3>
-        <p>In the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order ↗</a>, the two-liter Coca-Cola bottle already has an extra case. Set Adjustments to 0, check the total and then enter 1 again.</p>
-        <p><strong>Expected result.</strong> The suggestion stays at 4 cases. The final quantity rises from 4 to 5, the supplier total rises from 30 to 31 and the remark “Weekend promo” stays visible.</p>
+        <h3>Buying decision</h3>
+        <p>Recent sales may underestimate demand during a promotion. In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order ↗</a>, a store employee adds a case of two-liter bottles for a weekend promotion.</p>
+        <h3>Expected result</h3>
+        <p>The order increases from 4 to 5 cases of that product and from 30 to 31 cases for the supplier. The original recommendation of 4 cases and the employee’s reason, “Weekend promo,” remain visible.</p>
       </div>
     </section>
     <section id="packs">
@@ -125,13 +122,10 @@
         <p class="reference">Requirement 2 · Test 03</p>
       </div>
       <div>
-        <h3>User story</h3>
-        <p>As a buyer, I want sales of individual cans included in the pack order so I can replenish the shelf without ordering the same product twice.</p>
-        <h3>Acceptance criterion</h3>
-        <p>The system must convert individual sales into pack equivalents and add them to direct pack sales. Only the pack should appear on the order.</p>
-        <h3>Proposed test</h3>
-        <p>Open Calculation Detail in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>. Find Mountain Dew 18pk and compare the pack and single sales. Search Review Order for the individual can using scan code 012000000850.</p>
-        <p><strong>Expected result.</strong> The 46 individual cans account for 2.56 packs. Adding 2 packs sold directly brings the displayed total to 4.56 packs. The order suggests 2 cases and has no separate line for the can.</p>
+        <h3>Buying decision</h3>
+        <p>The store sells drinks by the can and by the 18-pack but orders them together. The <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a> includes sales of 46 individual cans and two 18-packs.</p>
+        <h3>Expected result</h3>
+        <p>Combined sales equal 4.56 packs. With 2 packs in stock and 2 packs per case, the store needs 2 whole cases to cover demand. The order should have no separate line for individual cans.</p>
       </div>
     </section>
     <section id="case-size">
@@ -140,14 +134,12 @@
         <p class="reference">Requirement 3 · Test 04</p>
       </div>
       <div>
-        <h3>User story</h3>
-        <p>As a purchasing clerk, I want to know why an item with recent sales has no suggested order so I can correct its record.</p>
-        <h3>Acceptance criterion</h3>
-        <p>If the case size is missing, the system must flag the item and suggest zero cases until staff enter the size and recalculate.</p>
-        <h3>Proposed test</h3>
-        <p>Find Gatorade Cool Blue 28oz under Blocked Items in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>. Compare the warning with the sales and case size in Review Order.</p>
-        <p><strong>Expected result.</strong> The item shows 26 units sold, a blank case size, the warning “Missing case quantity” and zero suggested cases.</p>
-        <p><strong>Open decision.</strong> The demo still allows a manual adjustment. I would hold the item out of the order until a manager verifies the case size.</p>
+        <h3>Buying decision</h3>
+        <p>In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>, the store sold 26 bottles, but the catalog doesn’t say how many bottles come in a case. Staff need that information to place an accurate order.</p>
+        <h3>Expected result</h3>
+        <p>The system should flag the missing case size and recommend zero cases until staff correct the record.</p>
+        <h3>Proposed policy</h3>
+        <p>The demo allows a manual adjustment. I recommend requiring a manager to confirm the case size before anyone can add the product to the order.</p>
       </div>
     </section>
   </article>

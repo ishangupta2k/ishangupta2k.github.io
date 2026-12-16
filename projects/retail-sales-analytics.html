@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retail sales analytics | Ishan Gupta</title>
-  <meta name="description" content="A retail inventory analysis that separates products at risk of running out from records that need correction.">
+  <meta name="description" content="Ishan Gupta used Power BI to distinguish products at risk of selling out from inventory records that need investigation.">
   <meta property="og:title" content="Retail sales analytics | Ishan Gupta">
-  <meta property="og:description" content="A retail inventory analysis that separates products at risk of running out from records that need correction.">
+  <meta property="og:description" content="Ishan Gupta used Power BI to distinguish products at risk of selling out from inventory records that need investigation.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>Retail sales analytics</h1>
-      <p>I compared retail sales with inventory records to help purchasing teams distinguish low stock from recordkeeping errors.</p>
+      <p>I used Power BI to separate products at risk of selling out from records that need investigation. That distinction helps store employees decide when to reorder and when to verify the stock count first.</p>
       <div class="actions">
         <a class="button" href="https://public.tableau.com/views/RetailSalesAnalytics_17825124731470/RetailSalesPerformanceDepartmentRevenueDailyTrend" target="_blank" rel="noopener">View Tableau dashboard ↗</a>
         <a href="https://github.com/ishangupta2k/Retail-Sales-Analytics" target="_blank" rel="noopener">Project files ↗</a>
@@ -39,23 +39,23 @@
       <figcaption>Power BI summary of sales and inventory risk. Revenue figures have been adjusted for privacy.</figcaption>
     </figure>
     <section>
-      <h2>Findings</h2>
+      <h2>Reorder priorities</h2>
       <div>
-        <p>The original report grouped low stock and negative inventory balances together. Separating them gave purchasing teams a clearer list of products to consider for replenishment and highlighted records that needed verification.</p>
-        <p>The analysis also revealed sales for products missing from the inventory catalog, a gap that could cause employees to overlook items when reordering.</p>
+        <p>The original report grouped low stock and negative balances together. I limited the stockout report to products with recent sales and zero to five units on hand. A negative balance can indicate a receiving error, so those products appear separately for review.</p>
+        <p>Matching sales to the catalog also uncovered products that sold but had no inventory record. Staff relying on the catalog alone could miss those products entirely.</p>
       </div>
     </section>
     <section>
-      <h2>Next steps</h2>
+      <h2>Recommendations</h2>
       <div>
-        <p>Check upcoming deliveries before ordering additional stock. For negative balances, staff should verify shelf counts and receiving records. Missing product codes warrant a separate catalog review.</p>
-        <p>The analysis used a snapshot of inventory. Measuring the frequency of stockouts would require historical inventory records.</p>
+        <p>For products at risk of selling out, I recommend checking scheduled deliveries before placing another order. For negative balances, I recommend comparing physical counts with receiving records.</p>
+        <p>The inventory snapshot shows which products were at risk on that date. Measuring how often they sold out would require historical inventory records.</p>
       </div>
     </section>
     <section>
       <h2>Report accuracy</h2>
       <div>
-        <p>The <a href="../images/powerbi-validation.png">validation report</a> compares sales totals and inventory measures in Power BI against independent calculations from the source files. I used AI tools to generate the code for those checks.</p>
+        <p>Power BI sales totals and inventory measures <a href="../images/powerbi-validation.png">matched independent calculations</a> from the source files. I used AI tools to generate the code for those checks.</p>
       </div>
     </section>
   </article>
