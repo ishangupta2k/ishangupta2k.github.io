@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-assisted invoice processing | Ishan Gupta</title>
-  <meta name="description" content="How Ishan Gupta tailored AI-assisted invoice entry to each supplier’s discounts, product codes and delivery records.">
+  <meta name="description" content="How Ishan Gupta automated invoice entry with AI and supplier-specific checks so staff could verify purchases without retyping every line.">
   <meta property="og:title" content="AI-assisted invoice processing | Ishan Gupta">
-  <meta property="og:description" content="How Ishan Gupta tailored AI-assisted invoice entry to each supplier’s discounts, product codes and delivery records.">
+  <meta property="og:description" content="How Ishan Gupta automated invoice entry with AI and supplier-specific checks so staff could verify purchases without retyping every line.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/invoice-review.png">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -66,8 +66,20 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>AI-assisted invoice processing</h1>
-      <p>I automated invoice entry so staff could verify deliveries without retyping every line. For each supplier, I specified how AI should read the invoice and how the system should check prices, quantities and product matches before entry.</p>
+      <p>I automated invoice entry in the store’s existing purchasing software. I designed rules for each supplier so the system could check the details AI extracted and flag discrepancies for staff review.</p>
     </div>
+    <section>
+      <h2>Business challenge</h2>
+      <div>
+        <p>Staff entered invoices by hand, working through different pricing formats and product codes for each supplier. An invoice could balance even if an employee selected a single bottle instead of a multipack.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Supplier-specific automation</h2>
+      <div>
+        <p>I tailored the AI’s instructions to each supplier’s invoice format. For one supplier, I used the printed net price to avoid deducting a discount twice. For another, I grouped promotional credits by product and checked the discounted cost against the printed line total.</p>
+      </div>
+    </section>
     <figure>
       <div class="invoice">
         <div class="invoice-title"><strong>Supplier pricing</strong><span>Sample data</span></div>
@@ -82,32 +94,26 @@
           </tbody>
         </table>
       </div>
-      <figcaption>In these fictional examples, the first two invoices arrive at the same $18 cost. The third shows why I tracked quantities separately from costs. A free case still needs to count toward inventory.</figcaption>
+      <figcaption>These fictional invoices show why I tracked quantities separately from costs. Even when a promotion brings the price to $0, the store still needs to count the case it received.</figcaption>
     </figure>
     <section>
-      <h2>Pricing rules</h2>
+      <h2>Product matching and invoice reconciliation</h2>
       <div>
-        <p>One supplier includes discounts in the case price and lists the savings again in the invoice summary. I set the system to use the net price so it wouldn’t deduct the discount twice.</p>
-        <p>Another supplier lists promotional credits on separate lines. My rule groups the credits by product and checks the discounted cost of the cases delivered against the printed line total.</p>
+        <p>I linked supplier item numbers to the barcodes staff scan at checkout. For one supplier, I also required the product description and case size to match the store’s catalog before entry.</p>
+        <p>When a PDF contains several invoices, the system checks quantities and subtotals for each delivery. I preserved the original invoice numbers so the system could flag duplicates if someone uploaded an individual invoice later.</p>
       </div>
     </section>
     <section>
-      <h2>Product matching</h2>
+      <h2>Testing and validation</h2>
       <div>
-        <p>The barcode on an invoice can differ from the one staff scan at checkout. I linked supplier item numbers to the store’s retail barcodes. For one supplier, I also required the product description and case size to match the catalog before the system could enter the item.</p>
+        <p>In testing, I confirmed that the system stopped when pages were missing or prices conflicted. I also verified that it could resume after an interruption without duplicating saved items.</p>
+        <p>I used browser automation to enter matched items directly into the purchasing software. After saving, the system checks the recorded quantities, costs and total against the corresponding invoice lines.</p>
       </div>
     </section>
     <section>
-      <h2>Multiple deliveries</h2>
+      <h2>Business impact</h2>
       <div>
-        <p>One supplier sends several delivery invoices in a single PDF. I designed the workflow to check quantities and subtotals for each delivery before combining repeat items with matching costs. It keeps the original invoice numbers to catch duplicates if someone later uploads an individual invoice.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Staff review</h2>
-      <div>
-        <p>I used browser automation to enter matched items directly into the store’s purchasing software. After saving, the system compares the recorded quantities and costs with the matching invoice lines and checks that the totals agree.</p>
-        <p>Staff can see which invoices need attention and which products still require manual entry. Each purchase stays unverified until an employee reviews it.</p>
+        <p>Staff no longer retype quantities and prices for matched products. A report identifies the items that still need manual entry. Employees remain responsible for verifying each purchase.</p>
       </div>
     </section>
   </article>
