@@ -30,7 +30,7 @@ body {
   font: 400 clamp(16px, 1.48vw, 18px)/1.5 DM, Arial, sans-serif;
   letter-spacing: -.014em;
 }
-h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3, p, ul { margin: 0; }
 h1, h2, .feature h3, .logo {
   font-family: var(--display);
   font-weight: 720;
@@ -50,10 +50,10 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover { color: var(--ink); text-decoration-thickness: 2px; }
-:is(a, button):focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .skip { position: absolute; top: -100px; background: white; padding: .5em; z-index: 1; }
 .skip:focus { top: 4px; }
-header, nav, .actions, .entry, footer { display: flex; align-items: center; }
+header, nav, .actions, footer { display: flex; align-items: center; }
 header, .entry { justify-content: space-between; }
 header { border-bottom: 1px solid var(--rule); min-height: clamp(68px, 6.6vw, 86px); }
 .logo { font-size: clamp(42px, 4.6vw, 56px); letter-spacing: -.08em; padding-bottom: .12em; }
@@ -69,16 +69,12 @@ nav a { font-weight: 500; padding-block: 12px; }
   align-items: center;
   gap: .4em;
   padding: .73em 1.38em;
-  font: inherit;
-  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.015em;
   text-decoration: none;
   color: white;
   background: var(--blue);
-  border: 0;
   border-radius: 4px;
-  cursor: pointer;
   transition: background .18s;
 }
 .button:hover { background: var(--ink); color: white; }
@@ -138,7 +134,7 @@ nav a { font-weight: 500; padding-block: 12px; }
   border-radius: 50%;
   background: var(--blue);
 }
-.entry { gap: .25em 1.5em; align-items: baseline; }
+.entry { display: flex; gap: .25em 1.5em; align-items: baseline; }
 .entry span { flex: none; }
 .timeline p { max-width: 78ch; }
 .org { margin-top: .15em; }
