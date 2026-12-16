@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-assisted invoice processing | Ishan Gupta</title>
-  <meta name="description" content="How Ishan Gupta used AI to read supplier invoices, automated product matching and kept staff responsible for verifying each purchase.">
+  <meta name="description" content="How Ishan Gupta tailored AI-assisted invoice entry to each supplier’s discounts, product codes and delivery records.">
   <meta property="og:title" content="AI-assisted invoice processing | Ishan Gupta">
-  <meta property="og:description" content="How Ishan Gupta used AI to read supplier invoices, automated product matching and kept staff responsible for verifying each purchase.">
+  <meta property="og:description" content="How Ishan Gupta tailored AI-assisted invoice entry to each supplier’s discounts, product codes and delivery records.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/invoice-review.png">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,21 +32,21 @@
     .invoice-title strong { font-size: 1.4em; }
     .invoice-title span { font-size: .82em; letter-spacing: .08em; text-transform: uppercase; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 1.1em 1%; text-align: right; }
-    tr > :first-child { padding-left: 3%; text-align: left; }
-    tr > :last-child { padding-right: 3%; }
+    th, td { padding: 1.1em .65rem; text-align: left; }
+    tr > :first-child { padding-inline: 3% 1rem; }
+    tr > :last-child { padding-right: 3%; text-align: right; }
     thead { color: var(--rule); background: #f2f4fc; font-size: .9em; }
     tbody tr { border-top: 1px solid #e2e5ee; }
     tbody th { font-weight: 550; }
     td:last-child { color: #176040; font-weight: 650; }
-    .unmatched { background: #fff6e6; }
-    .unmatched td:last-child { color: #874500; }
-    .invoice-total { display: flex; justify-content: space-between; padding: 1.15em 3%; border-top: 1px solid var(--hairline); }
+    tbody tr:last-child { background: #fff6e6; }
+    td span { display: block; color: var(--rule); }
     @media (max-width: 740px) {
       .study h1 { font-size: min(11.5vw, 66px); }
       .invoice { font-size: clamp(13px, 3.5vw, 16px); }
       .invoice-title strong { font-size: 1.2em; }
-      tr > :nth-child(2), tr > :nth-child(3) { display: none; }
+      th, td { padding-inline: .375rem; }
+      tr > :nth-child(3) { display: none; }
     }
   </style>
 </head>
@@ -66,48 +66,48 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>AI-assisted invoice processing</h1>
-      <p>I automated invoice entry so staff could review purchases without retyping every line. I used AI to read supplier PDFs and defined which items the system could enter automatically and which needed manual review.</p>
+      <p>I automated invoice entry so staff could verify deliveries without retyping every line. For each supplier, I specified how AI should read the invoice and how the system should check prices, quantities and product matches before entry.</p>
     </div>
     <figure>
       <div class="invoice">
-        <div class="invoice-title"><strong>Invoice review</strong><span>Sample data</span></div>
-        <table aria-label="Sample invoice entry by product">
+        <div class="invoice-title"><strong>Supplier pricing</strong><span>Sample data</span></div>
+        <table aria-label="Examples of supplier pricing rules for one delivered case">
           <thead>
-            <tr><th scope="col">Product</th><th scope="col">Cases</th><th scope="col">Cost per case</th><th scope="col">Amount</th><th scope="col">Entry status</th></tr>
+            <tr><th scope="col">Supplier</th><th scope="col">Printed on invoice</th><th scope="col">Entry rule</th><th scope="col">Cost per case</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Spring water</th><td>3</td><td>$12.00</td><td>$36.00</td><td>Entered</td></tr>
-            <tr><th scope="row">Apple juice</th><td>2</td><td>$18.00</td><td>$36.00</td><td>Entered</td></tr>
-            <tr class="unmatched"><th scope="row">Ginger tea</th><td>1</td><td>$14.00</td><td>$14.00</td><td>Manual entry</td></tr>
+            <tr><th scope="row">A</th><td>$18 net price<span>$6 discount included</span></td><td>Use the net price</td><td>$18.00</td></tr>
+            <tr><th scope="row">B</th><td>$24 list price<span>$4 and $2 credits</span></td><td>Subtract both credits</td><td>$18.00</td></tr>
+            <tr><th scope="row">B</th><td>$24 list price<span>$24 promotional credit</span></td><td>Record the case at zero cost</td><td>$0.00</td></tr>
           </tbody>
         </table>
-        <div class="invoice-total"><strong>Invoice total</strong><strong>$86.00</strong></div>
       </div>
-      <figcaption>In this fictional example, the invoice balances, but the ginger tea barcode has no catalog match. The system enters $72 in matched items and flags the remaining $14 for manual entry.</figcaption>
+      <figcaption>In these fictional examples, the first two invoices arrive at the same $18 cost. The third shows why I tracked quantities separately from costs. A free case still needs to count toward inventory.</figcaption>
     </figure>
     <section>
-      <h2>Business need</h2>
+      <h2>Pricing rules</h2>
       <div>
-        <p>Staff had to interpret different pricing formats before entering a delivery. Some suppliers list a discount separately, while others include it in the case price. Subtracting the discount twice would understate the cost of the delivery.</p>
+        <p>One supplier includes discounts in the case price and lists the savings again in the invoice summary. I set the system to use the net price so it wouldn’t deduct the discount twice.</p>
+        <p>Another supplier lists promotional credits on separate lines. My rule groups the credits by product and checks the discounted cost of the cases delivered against the printed line total.</p>
       </div>
     </section>
     <section>
-      <h2>Process design</h2>
+      <h2>Product matching</h2>
       <div>
-        <p>I defined how to interpret each supplier’s pricing and product codes. AI extracts the invoice number, quantities and prices. The system then checks the calculations against the printed total and looks for an existing purchase before creating a new one.</p>
-        <p>I kept product matching separate from the financial checks. Even when the totals agree, an item code might refer to a single bottle or a multipack. If the system cannot identify a unique match, it leaves that item for an employee.</p>
+        <p>The barcode on an invoice can differ from the one staff scan at checkout. I linked supplier item numbers to the store’s retail barcodes. For one supplier, I also required the product description and case size to match the catalog before the system could enter the item.</p>
       </div>
     </section>
     <section>
-      <h2>Implementation</h2>
+      <h2>Multiple deliveries</h2>
       <div>
-        <p>I used browser automation to enter matched items directly into the store’s existing purchasing software. If entry stops partway through an invoice, the workflow checks the original document against the saved items before resuming to avoid duplicate entries.</p>
+        <p>One supplier sends several delivery invoices in a single PDF. I designed the workflow to check quantities and subtotals for each delivery before combining repeat items with matching costs. It keeps the original invoice numbers to catch duplicates if someone later uploads an individual invoice.</p>
       </div>
     </section>
     <section>
-      <h2>Results</h2>
+      <h2>Staff review</h2>
       <div>
-        <p>Staff can use a status report to find invoices that need attention and see which items still require manual entry. Every purchase stays unverified until an employee checks it, even when all items match.</p>
+        <p>I used browser automation to enter matched items directly into the store’s purchasing software. After saving, the system compares the recorded quantities and costs with the matching invoice lines and checks that the totals agree.</p>
+        <p>Staff can see which invoices need attention and which products still require manual entry. Each purchase stays unverified until an employee reviews it.</p>
       </div>
     </section>
   </article>
