@@ -123,9 +123,9 @@
       </div>
       <div>
         <h3>Buying decision</h3>
-        <p>The store sells drinks by the can and by the 18-pack but orders them together. The <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a> includes sales of 46 individual cans and two 18-packs.</p>
+        <p>When a product is sold in multiple package sizes, the system must combine sales across those sizes to determine how much to reorder. In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">example ↗</a>, the store sold 46 individual cans and two 18-packs of the same drink. The supplier delivers two 18-packs per case.</p>
         <h3>Expected result</h3>
-        <p>Combined sales equal 4.56 packs. With 2 packs in stock and 2 packs per case, the store needs 2 whole cases to cover demand. The order should have no separate line for individual cans.</p>
+        <p>The store sold 82 cans in total, equivalent to 4.56 packs. With two packs remaining in stock, the system recommends ordering two whole cases to cover demand. Individual cans should not appear as a separate order, which would count the same demand twice.</p>
       </div>
     </section>
     <section id="case-size">
