@@ -112,7 +112,7 @@ nav a { font-weight: 500; padding-block: 12px; }
 .entry span, .org, figcaption { font-size: .93em; }
 .timeline ul { max-width: 78ch; margin-top: .8em; padding-left: 1.2em; }
 .timeline li + li { margin-top: .55em; }
-.timeline li::marker { color: var(--blue); }
+.timeline li::marker, .skill-groups li::marker { color: var(--blue); }
 .timeline { padding-left: 2.8%; }
 .timeline article { padding-left: var(--space); position: relative; }
 .timeline article:first-child { padding-bottom: 1.6em; }
@@ -138,6 +138,9 @@ nav a { font-weight: 500; padding-block: 12px; }
 .entry span { flex: none; }
 .timeline p { max-width: 78ch; }
 .org { margin-top: .15em; }
+.skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em 3%; }
+.skill-groups ul { margin-top: .7em; padding-left: 1.2em; }
+.skill-groups li + li { margin-top: .35em; }
 .education .entry + p { margin-top: .1em; }
 .education p + .entry { margin-top: 1.25em; }
 footer { gap: 14px 2em; flex-wrap: wrap; padding-block: 1.65em; border-bottom: 1px solid var(--rule); margin-bottom: 1.5em; }
@@ -166,7 +169,7 @@ figcaption { margin-top: 1em; }
   .logo { font-size: 36px; }
   nav { font-size: 14px; gap: 16px; }
   .contact svg { display: none; }
-  .hero, .feature { grid-template-columns: 100%; }
+  .hero, .feature, .skill-groups { grid-template-columns: 100%; }
   .hero { padding: 36px 0 26px; gap: 26px; }
   h1 { font-size: min(16.1vw, 90px); }
   .role { font-size: min(5.55vw, 30px); }
