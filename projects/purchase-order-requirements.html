@@ -4,39 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purchase order requirements and testing | Ishan Gupta</title>
-  <meta name="description" content="How store employees review and adjust purchase orders in Ishan Gupta’s web application, with sample tests illustrating the business requirements.">
+  <meta name="description" content="Ishan Gupta’s purchase order requirements, calculations and demo test results, including how staff handle missing data and promotions.">
   <meta property="og:title" content="Purchase order requirements and testing | Ishan Gupta">
-  <meta property="og:description" content="How store employees review and adjust purchase orders in Ishan Gupta’s web application, with sample tests illustrating the business requirements.">
+  <meta property="og:description" content="Ishan Gupta’s purchase order requirements, calculations and demo test results, including how staff handle missing data and promotions.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/storefront.webp">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <style>
-    .study section h2 + p { margin-top: 1em; }
-    .study section h3 { margin-bottom: .35em; }
-    .study section p + h3 { margin-top: 1.35em; }
-    .reference { font-size: .9em; color: var(--rule); }
-    .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
-    .flows h3 { font-size: 1.06em; }
-    .flows ol { margin: 1em 0 0; padding: 0; list-style: none; }
-    .flows li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 6.4em; padding: .65em .9em; text-align: center; font-size: .93em; line-height: 1.4; background: #eeeff2; border-radius: 4px; }
-    .flows div + div li { background: #e6ebfd; }
-    .flows li + li { margin-top: 1.85em; }
-    .flows li + li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + .36em); height: 1.13em; border-left: 1.5px solid var(--blue); }
-    .flows li + li::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + .36em); width: .36em; height: .36em; transform: translateX(-40%) rotate(45deg); border: solid var(--blue); border-width: 0 1.5px 1.5px 0; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: .85em 0; vertical-align: top; }
-    th { padding-top: 0; }
-    td { border-top: 1px solid var(--hairline); }
-    td + td, th + th { padding-left: 1.25em; white-space: nowrap; }
-    tr:last-child td { padding-bottom: 0; }
-    @media (max-width: 560px) {
-      .flows { grid-template-columns: 1fr; gap: 1.8em; }
-      .flows li { min-height: 0; padding: .85em 1em; }
-      .flows ol { margin-top: .7em; }
-      .study h1 { font-size: 10.6vw; }
-      td + td, th + th { padding-left: .7em; }
-    }
+    .study section h2 + p { margin-top: .75em; font-size: .9em; color: var(--rule); }
+    @media (max-width: 560px) { .study h1 { font-size: 10.6vw; } }
   </style>
 </head>
 <body>
@@ -55,91 +32,49 @@
     <div class="study-head">
       <a href="inventory-ordering.html#process-design">← Purchase order automation</a>
       <h1>Requirements and testing</h1>
-      <p>Store employees use the web application I implemented to review and adjust purchase orders. The examples below use sample data to illustrate the business requirements and acceptance criteria behind that process.</p>
+      <p>Store employees use the app to decide how much to order. Try the decisions below with sample data, or open the report for the process maps, business rules and results of all six tests.</p>
       <div class="actions">
-        <a href="purchase-order-requirements.pdf" target="_blank" rel="noopener">View requirements and sample tests (PDF, 4 pages) ↗</a>
+        <a class="button" href="purchase-order-requirements.pdf" target="_blank" rel="noopener">View report (PDF, 6 pages)&nbsp;↗</a>
       </div>
     </div>
     <section>
       <div>
-        <h2>Order preparation</h2>
-        <p>I automated the calculations store employees repeated for every product. Staff still decide when a promotion or another change in local demand calls for a different quantity.</p>
+        <h2>Check the recommendation</h2>
+        <p>R1 · Test 01</p>
       </div>
       <div>
-        <div class="flows">
-          <div>
-            <h3>Manual preparation</h3>
-            <ol aria-label="Manual preparation">
-              <li>Staff compare sales, stock and delivery dates.</li>
-              <li>Staff estimate demand and convert units to cases.</li>
-              <li>Staff adjust quantities for local demand.</li>
-              <li>Staff total the cases for each supplier.</li>
-            </ol>
-          </div>
-          <div>
-            <h3>Automated preparation</h3>
-            <ol aria-label="Automated preparation">
-              <li>The system applies supplier rules to sales and inventory data.</li>
-              <li>The system recommends whole cases and flags missing data.</li>
-              <li>Staff review flagged items and explain adjustments.</li>
-              <li>The system recalculates each supplier’s total.</li>
-            </ol>
-          </div>
-        </div>
+        <p>Find the two-liter bottle in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order&nbsp;↗</a>. The store sold 29 bottles in 14 days. At that rate, a 21-day supply requires 43.5 bottles.</p>
+        <p>The rule counts 16 of the 20 bottles on hand, leaving four in reserve. Covering the remaining 27.5 bottles takes <strong>four cases</strong> of eight.</p>
       </div>
     </section>
     <section>
       <div>
-        <h2>Requirements</h2>
-        <p>Each requirement links to a sample test that describes a purchasing decision and the expected result in the demo.</p>
+        <h2>Count each sale once</h2>
+        <p>R2 · Test 02</p>
       </div>
       <div>
-        <table aria-label="Requirements traceability">
-          <thead><tr><th scope="col">Business requirement</th><th scope="col">Test</th></tr></thead>
-          <tbody>
-            <tr><td>Preserve the original recommendation and the reason for a change.</td><td><a href="#promotion">Promotion</a></td></tr>
-            <tr><td>Count each sale once when combining single units and packs.</td><td><a href="#packs">Pack sales</a></td></tr>
-            <tr><td>Flag products with unknown case sizes and recommend zero cases.</td><td><a href="#case-size">Case size</a></td></tr>
-          </tbody>
-        </table>
+        <p>Open Calculation Detail in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order&nbsp;↗</a> and find the Mountain Dew 18-pack. The 46 individual cans and two packs sold add up to 82 cans.</p>
+        <p>Only the pack appears on the order. A separate order for the singles would count the same demand twice.</p>
       </div>
     </section>
-    <section id="promotion">
+    <section>
       <div>
-        <h2>Weekend promotion</h2>
-        <p class="reference">Requirement 4 · Test 06b</p>
+        <h2>Investigate a warning</h2>
+        <p>R3 · Test 03</p>
       </div>
       <div>
-        <h3>Buying decision</h3>
-        <p>Recent sales may underestimate demand during a promotion. In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">sample order ↗</a>, a store employee adds a case of two-liter bottles for a weekend promotion.</p>
-        <h3>Expected result</h3>
-        <p>The order increases from 4 to 5 cases of that product and from 30 to 31 cases for the supplier. The original recommendation of 4 cases and the employee’s reason, “Weekend promo,” remain visible.</p>
+        <p>Open Blocked Items in the <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order&nbsp;↗</a>. The store sold 26 bottles of Gatorade Cool Blue. The app suggests zero cases because the catalog lacks a case size.</p>
+        <p>The warning still allows a manual adjustment. I recommend requiring a manager to confirm the case size before staff can add the item.</p>
       </div>
     </section>
-    <section id="packs">
+    <section>
       <div>
-        <h2>Pack sales</h2>
-        <p class="reference">Requirement 2 · Test 03</p>
+        <h2>Adjust for a promotion</h2>
+        <p>R4 · Tests 04–06</p>
       </div>
       <div>
-        <h3>Buying decision</h3>
-        <p>When a product is sold in multiple package sizes, the system must combine sales across those sizes to determine how much to reorder. In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">example ↗</a>, the store sold 46 individual cans and two 18-packs of the same drink. The supplier delivers two 18-packs per case.</p>
-        <h3>Expected result</h3>
-        <p>The store sold 82 cans in total, equivalent to 4.56 packs. With two packs remaining in stock, the system recommends ordering two whole cases to cover demand. Individual cans should not appear as a separate order, which would count the same demand twice.</p>
-      </div>
-    </section>
-    <section id="case-size">
-      <div>
-        <h2>Missing case size</h2>
-        <p class="reference">Requirement 3 · Test 04</p>
-      </div>
-      <div>
-        <h3>Buying decision</h3>
-        <p>In this <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=G%20%26%20J%20Pepsi%20Co" target="_blank" rel="noopener">sample order ↗</a>, the store sold 26 bottles, but the catalog doesn’t say how many bottles come in a case. Staff need that information to place an accurate order.</p>
-        <h3>Expected result</h3>
-        <p>The system should flag the missing case size and recommend zero cases until staff correct the record.</p>
-        <h3>Proposed policy</h3>
-        <p>The demo allows a manual adjustment. I recommend requiring a manager to confirm the case size before anyone can add the product to the order.</p>
+        <p>The <a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">two-liter bottle order&nbsp;↗</a> includes an extra case for a promotion. Change Adjustments to 0, then back to 1.</p>
+        <p>The original suggestion stays at four cases. The final order rises to five, the supplier total changes from 30 to 31 and the reason stays visible.</p>
       </div>
     </section>
   </article>

@@ -3,77 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-assisted invoice processing | Ishan Gupta</title>
-  <meta name="description" content="Ishan Gupta designed and implemented an AI-assisted invoice processing system that reduces manual data entry across suppliers.">
-  <meta property="og:title" content="AI-assisted invoice processing | Ishan Gupta">
-  <meta property="og:description" content="Ishan Gupta designed and implemented an AI-assisted invoice processing system that reduces manual data entry across suppliers.">
+  <title>Invoice automation and reconciliation | Ishan Gupta</title>
+  <meta name="description" content="Ishan Gupta automated supplier invoice entry and reconciliation for a retail team, reducing routine entry and review time by an estimated 95%.">
+  <meta property="og:title" content="Invoice automation and reconciliation | Ishan Gupta">
+  <meta property="og:description" content="Ishan Gupta automated supplier invoice entry and reconciliation for a retail team, reducing routine entry and review time by an estimated 95%.">
   <meta property="og:image" content="https://ishangupta2k.github.io/images/invoice-review.png">
   <link rel="icon" href="../ig.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <style>
     .study h1 { font-size: min(6.45vw, 84px); text-wrap: balance; }
-    .workflow {
+    .report {
+      --pad: clamp(16px, 2.4vw, 32px);
       background: white;
-      border: 1px solid #d7d8df;
-      border-radius: 5px;
-      box-shadow: 0 3px 14px #10184316;
+      border: 1px solid #d7dce6;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px #10184310;
+      padding-bottom: var(--pad);
       overflow: hidden;
+      font-variant-numeric: tabular-nums;
     }
-    .workflow figcaption {
+    .report figcaption, .report strong { display: flex; align-items: center; gap: .55em; }
+    .report figcaption {
       margin: 0;
-      padding: .85em 3%;
-      background: var(--ink);
-      color: white;
+      padding: .75em var(--pad);
+      font-size: 1.3em;
       font-weight: 650;
-      font-size: 1.25em;
+      color: white;
+      background: var(--ink);
     }
-    .workflow ol {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      margin: 0;
-      padding: 2.1em 1.5%;
-      list-style: none;
-      font-size: clamp(14px, 1.7vw, 18px);
-      line-height: 1.35;
-      text-align: center;
+    .report figcaption small { margin-left: auto; font-size: .68em; font-weight: 500; color: #d0d9ff; }
+    .report svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .totals, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .totals { margin: 1.15em var(--pad); align-items: center; }
+    .totals strong { color: #096749; font-size: 1.05em; }
+    .totals span { display: block; font-size: 1.25em; font-weight: 700; }
+    .exception { margin: 0 var(--pad); border-radius: 6px; background: #fff3ee; padding: 1em 1.2em; }
+    .exception strong { color: #a63217; font-size: 1.05em; }
+    .pair { margin: .9em 0; }
+    .pair div + div { border-left: 1px solid #edc7bb; padding-left: 1.2em; }
+    .pair small { display: block; color: #515970; font-size: .78em; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .pair b { display: block; font-size: 1.23em; margin: .16em 0; }
+    .pair mark { color: #902b13; background: #ffd9c9; padding-inline: .18em; border-radius: 3px; }
+    .exception p { border-top: 1px solid #edc7bb; padding-top: .8em; }
+    @media (min-width: 641px) {
+      .totals { grid-template-columns: 1fr 1fr auto; }
+      .totals strong { background: #e5f7ee; border-radius: 2em; padding: .38em .8em; }
     }
-    .workflow li { position: relative; padding-inline: .5em; }
-    .workflow svg {
-      display: block;
-      width: 4.25em;
-      height: 4.25em;
-      margin: 0 auto .85em;
-      padding: 1em;
-      border-radius: 50%;
-      background: #e6ebfd;
-      fill: none;
-      stroke: var(--blue);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .workflow li:last-child svg { background: var(--blue); stroke: white; }
-    .workflow li + li::before {
-      content: "⟶";
-      position: absolute;
-      top: 1.0625em;
-      left: 0;
-      transform: translate(-50%, -50%);
-      color: var(--blue);
-      font: 2em/1 system-ui;
-    }
-    .workflow span { display: block; }
-    .workflow small { display: block; margin-top: .45em; font-size: .89em; color: var(--rule); text-wrap: balance; }
-    @media (max-width: 740px) {
-      .study h1 { font-size: min(11.5vw, 66px); }
-      .workflow figcaption { padding: .9em 5%; font-size: 1.1em; }
-      .workflow ol { grid-template-columns: 1fr; gap: 1.7em; padding: 1.3em 5%; text-align: left; font-size: 16px; }
-      .workflow li { display: flex; align-items: center; gap: .9em; padding: 0; }
-      .workflow svg { flex: none; margin: 0; width: 3em; height: 3em; padding: .66em; }
-      .workflow li + li::before { top: -.85em; left: 1.5em; font-size: 1em; transform: translate(-50%, -50%) rotate(90deg); }
-      .workflow span { display: inline; }
-      .workflow small { margin-top: .1em; text-wrap: initial; }
+    @media (max-width: 740px) { .study h1 { font-size: min(11.5vw, 66px); } }
+    @media (max-width: 640px) {
+      .report { font-size: 15px; }
+      .totals, .pair { gap: .7em; }
+      .totals strong { grid-column: 1 / -1; }
+      .exception { padding: .85em; }
+      .pair div + div { padding-left: .7em; }
+      .pair b { font-size: 1.05em; }
+      .pair mark { display: block; width: fit-content; }
     }
   </style>
 </head>
@@ -92,55 +77,49 @@
   <article class="study">
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
-      <h1>AI-assisted invoice processing</h1>
-      <p>I automated the entry of supplier invoices into the retailer’s existing back-office system. Employees can now review automatically recorded purchases instead of entering each item by hand.</p>
+      <h1>Invoice automation and reconciliation</h1>
+      <p>I cut routine invoice entry and review time by an estimated 95% for the retail team I manage. Staff now spend under a minute per invoice, down from about 20 minutes, excluding time spent resolving exceptions.</p>
     </div>
-    <figure class="workflow">
-      <figcaption>From supplier invoice to purchase review</figcaption>
-      <ol>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v7h7M11 10h3M11 16h10M11 21h10M11 25h5"/></svg>
-          <div><strong>Supplier <span>invoices</span></strong><small>Each supplier uses a different format.</small></div>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 11V5h6m12 0h6v6M4 21v6h6m12 0h6v-6M10 11h12M2 16h28M10 21h8"/></svg>
-          <div><strong>AI <span>extraction</span></strong><small>AI reads items, quantities and prices.</small></div>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 8l3 3 5-6M5 17l3 3 5-6M5 26l3 3 5-6M17 8h10M17 17h10M17 26h10"/></svg>
-          <div><strong>Invoice <span>validation</span></strong><small>Pricing rules check discounts and totals.</small></div>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 5v19M8 5v15M12 5v19M15 5v15M20 5v19M24 5v15M28 5v19M7 27h5m5 0h8"/></svg>
-          <div><strong>Product <span>matching</span></strong><small>Supplier codes link to store products.</small></div>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M3 11h26M7 8h1m3 0h1M9 19h13m-4-4 4 4-4 4"/></svg>
-          <div><strong>Automated <span>entry</span></strong><small>The system records quantities and costs.</small></div>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="13" cy="10" r="5"/><path d="M3 27v-2a9 8 0 0 1 14-6M18 24l4 4 8-10"/></svg>
-          <div><strong>Purchase <span>review</span></strong><small>Staff check entries against the invoice.</small></div>
-        </li>
-      </ol>
+    <figure class="report">
+      <figcaption>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14 2v6h6M8 12h8M8 16h6"/></svg>
+        Invoice status
+        <small>Sample data</small>
+      </figcaption>
+      <div class="totals">
+        <div>Supplier invoice<span>$104.00</span></div>
+        <div>Store record<span>$104.00</span></div>
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg>Totals match</strong>
+      </div>
+      <div class="exception">
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21ZM12 9v5m0 2v2"/></svg>Pack size mismatch</strong>
+        <div class="pair">
+          <div>
+            <small>On invoice</small>
+            <b>Sparkling water <mark>6-pack</mark></b>
+            1 pack · $8.00
+          </div>
+          <div>
+            <small>Store entry</small>
+            <b>Sparkling water <mark>12-pack</mark></b>
+            1 pack · $8.00
+          </div>
+        </div>
+        <p>Check the delivery. The store record could overstate inventory by six cans.</p>
+      </div>
     </figure>
     <section>
-      <h2>Business challenge</h2>
+      <h2>What I automated</h2>
       <div>
-        <p>Entering a single invoice typically took about 20 minutes. Suppliers used different invoice formats, product codes and pricing conventions, requiring employees to interpret each invoice and manually record quantities and costs.</p>
+        <p>I defined rules for matching supplier codes to retail barcodes, applying discounts and checking totals. I used AI to generate the code and tested the results against supplier invoices.</p>
+        <p>AI reads each invoice. Browser automation enters matched items into the store’s back-office system and flags uncertain matches for staff. After employees enter the remaining items, the system checks each product, quantity and cost against the invoice.</p>
       </div>
     </section>
     <section>
-      <h2>My role</h2>
+      <h2>A warning I investigated</h2>
       <div>
-        <p>I analyzed how employees processed invoices and defined rules for checking prices, discounts and totals. I used AI to extract invoice details and established how supplier product codes should match the store’s inventory records.</p>
-        <p>I implemented browser automation to enter the information into the existing system and tested the resulting purchase records for accuracy.</p>
-      </div>
-    </section>
-    <section>
-      <h2>Business impact</h2>
-      <div>
-        <p>The system automatically records purchases for products it recognizes. Employees review the entries against the original invoice and investigate discrepancies flagged in a separate report.</p>
+        <p>A correct purchase triggered a warning because the supplier listed a multipack of canned coffee and the store tracked each can separately. The original check expected identical barcodes.</p>
+        <p>I used the store’s catalog and sales history to investigate barcode differences. I refined the rule to recognize confirmed links between packs and individual items. On retest, the coffee entry passed and conflicting drink sizes still triggered warnings.</p>
       </div>
     </section>
   </article>

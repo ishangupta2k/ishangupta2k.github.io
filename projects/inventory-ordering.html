@@ -28,10 +28,10 @@
     <div class="study-head">
       <a href="../index.html#projects">← Selected work</a>
       <h1>Purchase order automation</h1>
-      <p>I automated purchase order preparation in Excel, saving an estimated 6 hours of staff time per day. I later introduced a web application where employees could review and adjust recommended orders.</p>
+      <p>I automated purchase order preparation in Excel, saving an estimated 6 hours of staff time per day. The retail team I manage now reviews and adjusts those orders in a web app I implemented.</p>
       <div class="actions">
-        <a class="button" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
-        <span>Uses sample data</span>
+        <a class="button" href="https://demo-inventory-dashboard.vercel.app/" target="_blank" rel="noopener">Open demo with sample data ↗</a>
+        <a href="purchase-order-requirements.html">Requirements and test results →</a>
       </div>
     </div>
     <figure>
@@ -41,24 +41,24 @@
       <figcaption><a href="https://demo-inventory-dashboard.vercel.app/?store=Northside&amp;vendor=Coca%20Cola%20Consolidated" target="_blank" rel="noopener">Explore a sample purchase order ↗</a></figcaption>
     </figure>
     <section>
-      <h2>Business challenge</h2>
+      <h2>The purchasing decision</h2>
       <div>
-        <p>Store employees spent hours calculating how much inventory to order. They needed a faster way to meet customer demand without tying up cash in excess stock.</p>
+        <p>Staff needed enough stock to last until the next delivery without tying up cash in excess inventory. We sell drinks individually and in packs, but suppliers ship full cases. Staff had to convert those sales into a single order quantity.</p>
       </div>
     </section>
     <section id="process-design">
-      <h2>My role</h2>
+      <h2>How I defined the rules</h2>
       <div>
-        <p>I worked with store employees to determine how recent sales, available inventory and supplier delivery schedules should influence order quantities. I designed a system that recommends how much to order while leaving final purchasing decisions to staff.</p>
-        <p>I used AI tools to generate the code, validated the recommendations against actual orders and trained staff to use the system.</p>
-        <p>Managers can compare recommended quantities with final orders and see why employees made adjustments, such as ordering additional stock for a promotion.</p>
-        <p><a href="purchase-order-requirements.html">View business requirements and sample tests →</a></p>
+        <p>I worked with employees to determine how much sales history to use, how much stock to keep between deliveries and how to account for inventory on hand.</p>
+        <p>I defined how to combine sales across package sizes so each sale counts once. When a case size is missing, the system flags the product and recommends zero cases until staff can check the catalog.</p>
+        <p>I used AI tools to generate the code, compared recommendations with actual orders and trained staff to review exceptions and adjust quantities.</p>
       </div>
     </section>
     <section>
-      <h2>Business impact</h2>
+      <h2>What changed</h2>
       <div>
-        <p>Staff shifted from calculating orders by hand to reviewing recommendations and adjusting purchases as demand changed. They reported fewer ordering errors and stockouts after the rollout.</p>
+        <p>Employees can increase an order for a weekend promotion and record why. Managers see the original recommendation, the final quantity and how the change affected the supplier total.</p>
+        <p>Staff reported fewer ordering errors and stockouts after the rollout.</p>
       </div>
     </section>
   </article>
